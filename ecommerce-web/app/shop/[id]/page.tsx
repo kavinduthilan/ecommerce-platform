@@ -59,11 +59,9 @@ export default async function ProductPage({ params, searchParams }: Params) {
   const { id } = await params;
   const { variant } = await searchParams;
 
-  console.log('id', id);
 
   const raw = await getProduct(id);
 
-  console.log('raw', raw);
 
   if (!raw || !raw.productVariants?.length) notFound();
   const p = withPrice(raw);
@@ -81,7 +79,6 @@ export default async function ProductPage({ params, searchParams }: Params) {
     }))
     .sort((a: any, b: any) => a.price - b.price);
 
-  console.log("options", options);
 
   // Selected size from the URL, then first in-stock size, then cheapest
   const selected =

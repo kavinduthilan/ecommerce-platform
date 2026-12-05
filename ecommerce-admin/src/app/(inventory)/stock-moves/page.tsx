@@ -85,7 +85,7 @@ export default function StockMoves() {
                try {
                     const result = await getStockMoves(page, pageSize);
 
-                    console.log('stock moves', result);
+               
 
                     if (!cancelled) {
                          setStockMoves(result.data);

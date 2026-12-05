@@ -96,7 +96,6 @@ export default function Products() {
           fetchProducts();
      }, [fetchProducts]);
 
-     console.log('products', products);
 
      // load categories
      const loadCategories = useCallback(async () => {

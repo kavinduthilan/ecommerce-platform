@@ -14,7 +14,7 @@ import {
   PageIcon,
   UserCircleIcon
 } from "../icons/index";
-import { ShoppingCart, CirclePile, Users, ShoppingBag } from 'lucide-react';
+import { ShoppingCart, CirclePile, Users, ShoppingBag, Store } from 'lucide-react';
 
 type NavItem = {
   name: string;
@@ -331,7 +331,26 @@ const AppSidebar: React.FC = () => {
       onMouseEnter={() => !isExpanded && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className={`py-8 flex  ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"}`} />
+      {/* <p>hello</p>
+      <div className={`py-8 flex  ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"}`} /> */}
+      <div
+  className={`flex items-center h-20 ${
+    !isExpanded && !isHovered && !isMobileOpen
+      ? "lg:justify-center"
+      : "justify-start"
+  }`}
+>
+  <Link href="/" className="flex items-center gap-3">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white">
+      <Store size={22} />
+    </span>
+    {(isExpanded || isHovered || isMobileOpen) && (
+      <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+        Your<span className="text-brand-500">Brand</span>
+      </span>
+    )}
+  </Link>
+</div>
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
         <nav className="mb-6">
           <div className="flex flex-col gap-4">
